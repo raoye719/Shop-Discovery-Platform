@@ -1,0 +1,44 @@
+
+
+server:
+  tomcat:
+    max-threads: 1000
+  port: 8081
+#  TODO 为什么项目接口in use会导致线程池出问题
+spring:
+  aop:
+    proxy-target-class: false
+  application:
+    name: hmdp
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/hmdp?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+  redis:
+    host: 127.0.0.1
+    port: 6379
+
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 20
+        min-idle: 8
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null # JSON处理时忽略非空字段
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity # 别名扫描包
+logging:
+  level:
+    com.hmdp: debug
+    org.springframework:
+      transaction : DeBUG
+      jdbc : DEBUG
+
+
+
+
+
+
+
